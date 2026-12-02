@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalVault</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script>
+    window.__LV_TOKEN__ = "{{ session_token }}";
+    window.__LV_OUTPUT_DIR__ = {{ default_output_dir | tojson }};
+  </script>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="topbar">
+    <div class="brand" id="brandHome" title="Ana sayfa">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">LocalVault</div>
+        <div class="brand-sub">
+          <span class="pulse-dot"></span>
+          %100 Çevrimdışı • Yerel Motor
+        </div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+      </svg>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Araç ara... (örn: pdf birleştir, mp4 kırp, filigran, exif, şifre)"
+        autocomplete="off"
+      />
+      <kbd class="kbd">Ctrl K</kbd>
+    </div>
+
+    <div class="top-actions">
+      <button class="icon-btn" id="outputDirBtn" title="Çıktı Klasörünü Seç / Aç">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span class="btn-label">Çıktı Klasörü</span>
+      </button>
+      <button class="icon-btn only-icon" id="themeBtn" title="Tema Değiştir">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="category-bar" id="categoryBar">
+      <button class="cat-pill active" data-cat="all">Tümü <span class="cat-count" id="count-all">28</span></button>
+      <button class="cat-pill" data-cat="pdf">PDF <span class="cat-count" id="count-pdf">9</span></button>
+      <button class="cat-pill" data-cat="video">Video <span class="cat-count" id="count-video">6</span></button>
+      <button class="cat-pill" data-cat="audio">Ses &amp; MP3 <span class="cat-count" id="count-audio">4</span></button>
+      <button class="cat-pill" data-cat="image">Görsel <span class="cat-count" id="count-image">4</span></button>
+      <button class="cat-pill" data-cat="privacy">Gizlilik &amp; Araçlar <span class="cat-count" id="count-privacy">5</span></button>
+    </section>
+
+    <section class="tools-grid" id="toolsGrid"></section>
+
+    <div class="empty-state hidden" id="emptyState">
+      <div class="empty-icon">🔍</div>
+      <h3>Sonuç bulunamadı</h3>
+      <p>Farklı bir anahtar kelime deneyin veya tüm kategorilere dönün.</p>
+    </div>
+  </main>
+
+  <!-- Tool Workspace Modal -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" id="toolModal">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-icon" id="modalIcon"></div>
+          <div>
+            <h2 id="modalTitle">Araç</h2>
+            <p id="modalDesc">Açıklama</p>
+          </div>
+        </div>
+        <button class="close-btn" id="closeModalBtn" title="Kapat (Esc)">✕</button>
+      </div>
+
+      <div class="modal-body" id="modalBody"></div>
+
+      <div class="modal-footer" id="modalFooter">
+        <div class="out-path-hint" id="outPathHint" title="Klasörü değiştirmek için tıkla"></div>
+        <div class="footer-btns">
+          <button class="btn btn-ghost" id="cancelBtn">Kapat</button>
+          <button class="btn btn-primary" id="runBtn">
+            <span class="btn-text">İşlemi Başlat</span>
+            <span class="spinner hidden"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
